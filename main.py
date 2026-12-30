@@ -1,6 +1,6 @@
 """Student Grade Calculator - Day 1 mini project.
 
-Part 3: Take user input and show the result.
+Calculates total, percentage and grade from subject marks.
 """
 
 
@@ -19,6 +19,11 @@ def calculate_grade(percentage: float) -> str:
 
 
 def result(marks: list[float]) -> dict:
+    if not marks:
+        raise ValueError("Marks list cannot be empty")
+    if any(mark < 0 or mark > 100 for mark in marks):
+        raise ValueError("Each mark must be between 0 and 100")
+
     total = sum(marks)
     percentage = total / len(marks)
     return {
