@@ -1,6 +1,6 @@
 """Student Grade Calculator - Day 1 mini project.
 
-Part 2: Calculate total, percentage and grade from marks.
+Part 3: Take user input and show the result.
 """
 
 
@@ -26,3 +26,19 @@ def result(marks: list[float]) -> dict:
         "percentage": round(percentage, 2),
         "grade": calculate_grade(percentage),
     }
+
+
+def main() -> None:
+    print("Student Grade Calculator")
+    name = input("Enter student name: ").strip() or "Student"
+    raw = input("Enter marks separated by commas (example: 85,90,78): ")
+    marks = [float(value.strip()) for value in raw.split(",") if value.strip()]
+    output = result(marks)
+    print(f"\nResult for {name}")
+    print(f"Total: {output['total']}")
+    print(f"Percentage: {output['percentage']}%")
+    print(f"Grade: {output['grade']}")
+
+
+if __name__ == "__main__":
+    main()
